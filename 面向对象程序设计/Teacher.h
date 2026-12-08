@@ -5,35 +5,29 @@
 #include "Reader.h"
 
 // ============================================================
-// Teacher：教师借阅人，公有继承自 Reader（实验三）
-//   实验四：与 Student 一起放进 Reader* 指针数组，
-//   通过基类指针调用同名虚函数，输出结果各不相同 —— 这就是多态。
+// Teacher：教师借阅人（公有继承 Reader）
+//   教师特有属性：职称、所属学院；默认最多借 10 本。
 // ============================================================
 class Teacher : public Reader {
 private:
-    std::string title;   // 职称（教授/副教授/讲师）
-    std::string college; // 所属学院
+    std::string title;    // 职称
+    std::string college;  // 所属学院
 
 public:
     Teacher();
     Teacher(const std::string& tid, const std::string& tname,
             const std::string& dept, int max = 10,
-            const std::string& titleName = "讲师", const std::string& collegeName = "");
+            const std::string& titleName = "讲师",
+            const std::string& collegeName = "未填写");
 
-    // 重写基类纯虚函数（实验四：多态接口）
     std::string getReaderType() const override;
-    int         getDefaultMaxBorrow() const override;
+    void        print(std::ostream& os) const override;
+    void        saveTo(std::ostream& os) const override;
 
-    // 重写基类虚函数
-    void print(std::ostream& os) const override;
-    void saveTo(std::ostream& os) const override;   // 实验六：补上职称、学院
-
-    // 教师特有属性的设置与获取
-    bool setTitle(const std::string& t);
-    bool setCollege(const std::string& c);
-
-    std::string getTitle() const;
-    std::string getCollege() const;
+    void        setTitle(const std::string& t) { title = t; }
+    void        setCollege(const std::string& c) { college = c; }
+    std::string getTitle() const { return title; }
+    std::string getCollege() const { return college; }
 };
 
 #endif

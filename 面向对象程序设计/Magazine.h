@@ -5,8 +5,8 @@
 #include "Resource.h"
 
 // ============================================================
-// Magazine：杂志类，公有继承自 Resource（实验三）
-//   新增期号、主编，并给出"杂志"这一类资源的借期与罚金规则（实验四）
+// Magazine：杂志（公有继承 Resource）
+//   新增两个属性：期号、主编。
 // ============================================================
 class Magazine : public Resource {
 private:
@@ -19,21 +19,16 @@ public:
              double pr, const std::string& iss, const std::string& ed,
              int count = 1);
 
-    // 重写基类纯虚函数（实验四：多态接口）
     std::string getTypeName() const override;
     int         getLendDays() const override;
     double      getFinePerDay() const override;
+    void        print(std::ostream& os) const override;
+    void        saveTo(std::ostream& os) const override;
 
-    // 重写基类虚函数
-    void print(std::ostream& os) const override;
-    void saveTo(std::ostream& os) const override;   // 实验六：补上杂志特有字段
-
-    // 新增成员函数的设置与获取
-    bool setIssue(const std::string& iss);
-    bool setEditor(const std::string& ed);
-
-    std::string getIssue() const;
-    std::string getEditor() const;
+    void        setIssue(const std::string& iss) { issue = iss; }
+    void        setEditor(const std::string& ed) { editor = ed; }
+    std::string getIssue() const { return issue; }
+    std::string getEditor() const { return editor; }
 };
 
 #endif

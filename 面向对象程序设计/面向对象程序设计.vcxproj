@@ -21,7 +21,6 @@
   <ItemGroup>
     <ClInclude Include="Book.h" />
     <ClInclude Include="BorrowRecord.h" />
-    <ClInclude Include="Collection.h" />
     <ClInclude Include="EBook.h" />
     <ClInclude Include="Library.h" />
     <ClInclude Include="Magazine.h" />
@@ -30,7 +29,6 @@
     <ClInclude Include="Student.h" />
     <ClInclude Include="Teacher.h" />
     <ClInclude Include="TimeUtil.h" />
-    <ClInclude Include="VectorDemo.h" />
     <ClInclude Include="Storage.h" />
   </ItemGroup>
   <ItemGroup>
@@ -45,7 +43,6 @@
     <ClCompile Include="Student.cpp" />
     <ClCompile Include="Teacher.cpp" />
     <ClCompile Include="TimeUtil.cpp" />
-    <ClCompile Include="VectorDemo.cpp" />
     <ClCompile Include="Storage.cpp" />
   </ItemGroup>
   <PropertyGroup Label="Globals">

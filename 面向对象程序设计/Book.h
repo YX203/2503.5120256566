@@ -5,17 +5,15 @@
 #include "Resource.h"
 
 // ============================================================
-// Book：普通图书类，公有继承自 Resource（实验三）
-//   在基类基础上新增 ISBN、作者、页数，
-//   并重写纯虚函数，给出"图书"这一类资源的借期与罚金规则（实验四）
+// Book：普通图书（公有继承 Resource）
+//   在基类基础上新增三个属性：ISBN、作者、页数，
+//   并给出"图书"这一类资源的借期和罚金标准。
 // ============================================================
 class Book : public Resource {
 private:
-    std::string isbn;    // 13 位 ISBN 号
+    std::string isbn;    // ISBN 号
     std::string author;  // 作者
     int         pages;   // 页数
-
-    static bool isValidIsbn(const std::string& isbn);
 
 public:
     Book();
@@ -23,24 +21,20 @@ public:
          const std::string& a, const std::string& p, double pr,
          int pg, int count = 1);
 
-    // 重写基类纯虚函数（实验四：多态接口）
+    // 重写（override）基类的纯虚函数与虚函数
     std::string getTypeName() const override;
     int         getLendDays() const override;
     double      getFinePerDay() const override;
+    void        print(std::ostream& os) const override;
+    void        saveTo(std::ostream& os) const override;
 
-    // 重写基类虚函数
-    void print(std::ostream& os) const override;
-    void saveTo(std::ostream& os) const override;   // 实验六：补上图书特有字段
-
-    // 新增成员函数的设置与获取
-    bool setAuthor(const std::string& a);
-    bool setPages(int pg);
-    bool setIsbn(const std::string& ib);
-
-    std::string getIsbn() const;
-    std::string getAuthor() const;
-    int         getPages() const;
-    bool        checkIsbnValid() const;
+    // 图书特有属性的设置与获取（实现很短，直接写在类里）
+    void        setAuthor(const std::string& a) { author = a; }
+    void        setPages(int pg) { pages = pg; }
+    void        setIsbn(const std::string& ib) { isbn = ib; }
+    std::string getAuthor() const { return author; }
+    int         getPages() const { return pages; }
+    std::string getIsbn() const { return isbn; }
 };
 
 #endif

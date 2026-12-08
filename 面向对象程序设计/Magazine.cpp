@@ -10,8 +10,6 @@ Magazine::Magazine()
 Magazine::Magazine(const string& bc, const string& t, const string& p,
                    double pr, const string& iss, const string& ed, int count)
     : Resource(bc, t, p, pr, count), issue(iss), editor(ed) {
-    if (issue.empty())  issue = "未注明期号";
-    if (editor.empty()) editor = "未注明主编";
 }
 
 string Magazine::getTypeName() const { return "杂志"; }
@@ -24,29 +22,7 @@ void Magazine::print(ostream& os) const {
         << " | 主编：" << editor;
 }
 
-// 实验六：基类字段 + 杂志特有字段
 void Magazine::saveTo(ostream& os) const {
     Resource::saveTo(os);
     os << '|' << issue << '|' << editor << '\n';
 }
-
-bool Magazine::setIssue(const string& iss) {
-    if (iss.empty()) {
-        cout << "设置失败：期号不能为空。" << endl;
-        return false;
-    }
-    issue = iss;
-    return true;
-}
-
-bool Magazine::setEditor(const string& ed) {
-    if (ed.empty()) {
-        cout << "设置失败：主编不能为空。" << endl;
-        return false;
-    }
-    editor = ed;
-    return true;
-}
-
-string Magazine::getIssue() const { return issue; }
-string Magazine::getEditor() const { return editor; }

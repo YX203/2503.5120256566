@@ -4,6 +4,7 @@
 int TimeUtil::offsetDays = 0;
 
 time_t TimeUtil::now() {
+    // 真实时间 + 模拟推进的天数
     return time(nullptr) + static_cast<time_t>(offsetDays) * 24 * 60 * 60;
 }
 
@@ -11,18 +12,10 @@ void TimeUtil::advance(int days) {
     if (days > 0) offsetDays += days;
 }
 
-void TimeUtil::reset() {
-    offsetDays = 0;
-}
-
-int TimeUtil::getOffsetDays() {
-    return offsetDays;
-}
-
 std::string TimeUtil::toString(time_t t) {
     struct tm tmv;
 #ifdef _MSC_VER
-    localtime_s(&tmv, &t);
+    localtime_s(&tmv, &t);      // VS 下用安全版本
 #else
     tmv = *localtime(&t);
 #endif
