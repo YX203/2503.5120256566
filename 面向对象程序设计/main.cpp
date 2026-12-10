@@ -289,7 +289,7 @@ void runMenu(Library& lib) {
         if (choice == 0) break;
 
         if (choice == 1) {
-            lib.showAllResources();
+            lib.showAllResources();//
         }
         else if (choice == 2) {
             addResourceUI(lib);

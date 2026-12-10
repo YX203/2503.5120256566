@@ -20,7 +20,7 @@ using namespace std;
 
 namespace {
 
-const char* RES_FILE = "resources.txt";   // 馆藏资源
+const char* RES_FILE = "resources.txt";   // 馆藏资源//54
 const char* RDR_FILE = "readers.txt";     // 借阅人
 const char* REC_FILE = "records.txt";     // 借阅记录
 const char* RPT_FILE = "report.txt";      // 可读报表

@@ -48,7 +48,7 @@ Resource* Library::findResource(const string& barcode) {
 
 // 遍历容器，通过基类指针调用虚函数 show() —— 多态最典型的用法
 void Library::showAllResources() const {
-    cout << "===== 【" << name << "】馆藏资源（共 " << resources.size() << " 项）=====" << endl;
+    cout << "=Library::showAllResources()==== 【" << name << "】馆藏资源（共 " << resources.size() << " 项）=====" << endl;
     if (resources.empty()) {
         cout << "  （馆藏为空）" << endl;
         return;
